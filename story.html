@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Short Story Blog</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <!-- Story Content -->
+    <main class="story-container">
+        <h1 id="storyTitle"></h1>
+        <img id="storyImage" alt="Story Image" style="max-width:100%;border-radius:8px;margin:10px 0;">
+        <p id="storyContent"></p>
+    </main>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <h3>Leave a Comment</h3>
+        <form id="feedbackForm">
+            <div class="form-group">
+                <input type="text" id="username" placeholder="Your Name" required>
+            </>
+            <div class="form-group">
+                 <textarea id="comment" placeholder="Your comment..." required></textarea>
+            </>
+            <button type="submit">Submit</button>
+        </form>
+        <div id="commentsList"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Short Story Blog | All Rights Reserved
+    </footer>
+
+    <script>
+        // Load story details from localStorage
+        const params = new URLSearchParams(window.location.search);
+        const storyId = params.get('id');
+        const stories = JSON.parse(localStorage.getItem('stories')) || [];
+        const story = stories[storyId];
+
+        if (story) {
+            document.getElementById('storyTitle').innerText = story.title;
+            document.getElementById('storyImage').src = story.image;
+            document.getElementById('storyContent').innerText = story.content;
+        }
+
+        // Feedback handling
+        const feedbackForm = document.getElementById('feedbackForm');
+        const commentsList = document.getElementById('commentsList');
+
+        function loadComments() {
+            const comments = JSON.parse(localStorage.getItem(`comments_${storyId}`)) || [];
+            commentsList.innerHTML = comments.map(c => `
+                <div class="comment">
+                    <strong>${c.name}</strong>: ${c.text}
+                </div>
+            `).join('');
+        }
+
+        feedbackForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('username').value;
+            const text = document.getElementById('comment').value;
+            const comments = JSON.parse(localStorage.getItem(`comments_${storyId}`)) || [];
+            comments.push({ name, text });
+            localStorage.setItem(`comments_${storyId}`, JSON.stringify(comments));
+            feedbackForm.reset();
+            loadComments();
+        });
+
+        loadComments();
+    </script>
+</body>
+</html>

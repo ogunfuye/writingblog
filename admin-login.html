@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+        <p id="loginMessage" style="color:red; margin-top:10px;"></p>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            // Change these to your preferred credentials
+            const correctUsername = "admin";
+            const correctPassword = "12345";
+
+            if (username === correctUsername && password === correctPassword) {
+                sessionStorage.setItem("isAdminLoggedIn", "true");
+                window.location.href = "admin.html"; // Redirect to admin panel
+            } else {
+                document.getElementById("loginMessage").textContent = "Invalid username or password";
+            }
+        });
+    </script>
+</body>
+</html>
